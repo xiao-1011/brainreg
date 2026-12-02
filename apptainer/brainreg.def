@@ -1,0 +1,31 @@
+Bootstrap: docker
+From: condaforge/miniforge3:latest
+
+%labels
+    Description brainreg (headless CLI) with conda-forge NiftyReg
+
+%post
+    set -e
+
+    # Separate env so the miniforge base env (conda itself) is untouched.
+    # niftyreg from conda-forge is used instead of the binaries bundled with
+    # brainreg (brainreg picks it up via CONDA_PREFIX, see %environment).
+    mamba create -y -p /opt/brainreg -c conda-forge python=3.12 niftyreg pip
+
+    # Pin a version for reproducibility, e.g. brainreg==1.0.12
+    /opt/brainreg/bin/pip install --no-cache-dir brainreg
+
+    mamba clean -a -y
+
+%environment
+    export PATH=/opt/brainreg/bin:$PATH
+    export CONDA_PREFIX=/opt/brainreg
+
+%runscript
+    exec brainreg "$@"
+
+%test
+    export PATH=/opt/brainreg/bin:$PATH
+    brainreg --version
+    command -v reg_aladin
+    command -v reg_f3d

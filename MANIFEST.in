@@ -20,3 +20,4 @@ recursive-exclude brainreg/core *.zip
 recursive-exclude examples *
 
 prune tests
+prune apptainer
