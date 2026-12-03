@@ -123,3 +123,6 @@ tests/data/test_output
 
 *.DS_Store
 pip-wheel-metadata/
+
+# Apptainer images
+*.sif

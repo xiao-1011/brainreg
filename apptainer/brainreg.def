@@ -25,7 +25,11 @@ From: condaforge/miniforge3:latest
     exec brainreg "$@"
 
 %test
+    set -e
     export PATH=/opt/brainreg/bin:$PATH
+    # The image is read-only at test time and HOME may be /root, so give
+    # libraries that create cache dirs on import (e.g. itkwasm) a writable one
+    export XDG_CACHE_HOME=$(mktemp -d)
     brainreg --version
     command -v reg_aladin
     command -v reg_f3d
